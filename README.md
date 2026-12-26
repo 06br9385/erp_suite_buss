@@ -39,6 +39,27 @@ docker compose up -d
 ```bash
 docker compose ps
 ```
+## Durdurma, Güncelleme ve Sıfırlama
+
+Servisleri durdurmak için (veritabanı korunur):
+
+```bash
+docker compose down
+```
+
+Yeni sürüme güncellemek için:
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+Veritabanı dahil tüm yerel verileri silip sıfırdan başlatmak için:
+
+```bash
+docker compose down -v
+docker compose up -d
+```
 
 ## Erişim ve Demo Bilgileri
 
@@ -125,20 +146,7 @@ Bu senaryolar için örnek ürün, cari, depo, reçete ve iş emri verileri haz�
 | `MSSQL_PID` | Hayır | `Express` | SQL Server sürümü |
 | `OLLAMA_BASE_URL` | Hayır | `http://host.docker.internal:11434` | Yerel Ollama adresi (isteğe bağlı) |
 
-## Durdurma, Güncelleme ve Sıfırlama
 
-Servisleri durdurmak için (veritabanı korunur):
-
-```bash
-docker compose down
-```
-
-Yeni sürüme güncellemek için:
-
-```bash
-docker compose pull
-docker compose up -d
-```
 
 <img width="670" height="812" alt="image" src="https://github.com/user-attachments/assets/a8252371-84c1-4dfb-81c4-4f5049541048" />
 
@@ -155,9 +163,4 @@ docker compose up -d
 <img width="1901" height="856" alt="image" src="https://github.com/user-attachments/assets/79753237-b971-4e41-9f64-e08b2a6e8098" />
 
 
-Veritabanı dahil tüm yerel verileri silip sıfırdan başlatmak için:
 
-```bash
-docker compose down -v
-docker compose up -d
-```
