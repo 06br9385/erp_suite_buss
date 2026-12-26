@@ -1,111 +1,88 @@
-# ERP Suite — Docker Kurulum Paketi
+# ERP Suite — Demo Kurulumu (Docker)
 
-Bu depo, ERP Suite uygulamasını Docker ile kendi bilgisayarınıza kurmanız için hazırlanmıştır. İmajlar GitHub Container Registry (GHCR) üzerinden herkese açık olarak çekilir; kaynak kod bu depoda yer almaz.
-
-Kullanılan imajlar:
-
-- `ghcr.io/06br9385/erp-suite-buss-api:demo-v1` (API servisleri + Gateway)
-- `ghcr.io/06br9385/erp-suite-buss-web:demo-v1` (Web arayüzü)
-- `ghcr.io/06br9385/erp-suite-buss-db:demo-v1` (SQL Server + demo veritabanı)
+Bu depo, ERP Suite demo ortamını **kaynak koda ihtiyaç duymadan** hazır public Docker imajlarıyla çalıştırmak için gerekli kurulum dosyalarını içerir.
 
 ## Gereksinimler
 
-- Docker Desktop (Windows'ta WSL2 motoru açık) veya Docker Engine + Docker Compose
-- En az 8 GB RAM (SQL Server + uygulama servisleri)
-- Yaklaşık 5 GB boş disk alanı
-- `5000` ve `5100` portlarının boş olması
+- Docker Desktop (Windows / macOS) veya Docker Engine + Docker Compose v2 (Linux)
+- `5000` (API Gateway) ve `5100` (Web arayüzü) portlarının boş olması
 
-## Kurulum
+## Hızlı Kurulum
 
-1. Depoyu indirin veya kopyalayın:
+1. Bu depoyu indirin (`git clone`) ve klasörün içine girin:
 
-   ```powershell
-   git clone https://github.com/06br9385/erp_suite_buss.git
-   cd erp_suite_buss
-   ```
+```bash
+cd erp_suite_buss
+```
 
-2. Ortam dosyasını oluşturun:
+2. `.env.example` dosyasını `.env` olarak kopyalayın ve değerleri doldurun:
 
-   ```powershell
-   Copy-Item .env.example .env
-   ```
-
-   (Linux/macOS: `cp .env.example .env`)
-
-   Yerel demo için varsayılan değerler çalışır. Makinenizi ağdaki başka kişilerle paylaşacaksanız `.env` içindeki `MSSQL_SA_PASSWORD`, `JWT_KEY`, `AI_ENCRYPTION_KEY` ve `EDOCUMENT_ENCRYPTION_KEY` değerlerini değiştirin ve `.env` dosyasını kimseyle paylaşmayın.
-
-3. İmajları çekin ve servisleri başlatın:
-
-   ```powershell
-   docker compose pull
-   docker compose up -d
-   ```
-
-4. Durumu kontrol edin:
-
-   ```powershell
-   docker compose ps -a
-   ```
-
-   İlk açılışta `sqlserver` sağlıklı hale gelir, `db-init` demo veritabanını geri yükler ve `Exited (0)` olarak biter. Bu normaldir. Tüm API servisleri `healthy` olduğunda arayüz hazırdır (genellikle 1-2 dakika).
-
-5. Tarayıcıda açın:
-
-   - Arayüz: http://localhost:5100
-   - Gateway: http://localhost:5000
-
-## Demo Girişi
-
-- Kullanıcı adı: `demo`
-- Şifre: `demo`
-- Firma kodu: `ERP003`
-
-Giriş ekranındaki **Demo Girişi Yap** butonu bu bilgilerle otomatik giriş yapar.
-
-Demo ortamında yalnızca `ERP003` firması ve tek tam yetkili `demo` kullanıcısı bulunur. Kullanıcı oluşturma, yetkilendirme, firma talepleri ve firma veritabanı yönetimi kapalıdır.
-
-## Günlük Kullanım
-
+**Windows (PowerShell):**
 ```powershell
-# Logları izle
-docker compose logs -f
+Copy-Item .env.example .env
+```
 
-# Tek servisin logları (ornek: identity)
-docker compose logs -f identity
+**Linux / macOS:**
+```bash
+cp .env.example .env
+```
 
-# Durdur (veriler korunur)
-docker compose down
+3. İmajları indirip servisleri başlatın:
 
-# Güncelleme
+```bash
 docker compose pull
 docker compose up -d
+```
 
-# Tüm verilerle birlikte sıfırdan temiz kurulum
+İlk başlatmada SQL Server'ın hazır olması ve `ERP_Demo` veritabanının geri yüklenmesi 1–2 dakika sürebilir. Durumu izlemek için:
+
+```bash
+docker compose ps
+```
+
+## Erişim ve Demo Bilgileri
+
+- **Web Arayüzü:** `http://localhost:5100`
+- **API Gateway:** `http://localhost:5000`
+- **Kullanıcı Adı:** `demo`
+- **Şifre:** `demo`
+- **Firma Kodu:** `ERP003`
+
+Demo kısıtları:
+- Yalnızca `ERP_Demo` veritabanı kullanılır.
+- Kullanıcı oluşturma, kullanıcı yetkilendirme ve firma yönetimi devre dışıdır.
+
+## Ortam Değişkenleri (`.env`)
+
+| Değişken | Zorunlu | Varsayılan | Açıklama |
+| --- | --- | --- | --- |
+| `MSSQL_SA_PASSWORD` | Evet | — | SQL Server `sa` şifresi (güçlü parola politikasına uymalıdır) |
+| `JWT_KEY` | Evet | — | Kimlik doğrulama için uzun ve rastgele bir gizli anahtar |
+| `EDOCUMENT_ENCRYPTION_KEY` | Evet | — | e-Belge şifreleme anahtarı |
+| `AI_ENCRYPTION_KEY` | Evet | — | AI ayarları şifreleme anahtarı |
+| `DEMO_TAG` | Hayır | `demo-v1` | Çekilecek GHCR imaj etiketi |
+| `ERP_PUBLIC_URL` | Hayır | `http://localhost:5100` | CORS ve dış bağlantı için web adresi |
+| `MSSQL_PID` | Hayır | `Express` | SQL Server sürümü |
+| `OLLAMA_BASE_URL` | Hayır | `http://host.docker.internal:11434` | Yerel Ollama adresi (isteğe bağlı) |
+
+## Durdurma, Güncelleme ve Sıfırlama
+
+Servisleri durdurmak için (veritabanı korunur):
+
+```bash
+docker compose down
+```
+
+Yeni sürüme güncellemek için:
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+Veritabanı dahil tüm yerel verileri silip sıfırdan başlatmak için:
+
+```bash
 docker compose down -v
 docker compose up -d
 ```
-
-## Ağdan Erişim
-
-Aynı ağdaki başka bilgisayarlardan erişmek için `.env` dosyasında sunucu makinenin IP adresini yazın:
-
-```env
-ERP_PUBLIC_URL=http://192.168.1.50:5100
-```
-
-Ardından servisleri yeniden başlatın (`docker compose up -d`) ve Windows Güvenlik Duvarı'nda 5100 portuna izin verin.
-
-## Yapılandırma ve Veri
-
-- Veriler `erp-suite_sqlserver_data` adlı Docker volume'unda saklanır.
-- SQL Server yalnızca Docker ağı içinde çalışır; ana makinede 1433 portu açılmaz.
-- Arayüz `5100`, API Gateway `5000` portundan yayınlanır.
-- Demo giriş bilgileri veritabanından gelir; ek yönetici şifresi gerekmez.
-
-## Sorun Giderme
-
-- **Docker motoru çalışmıyor:** Docker Desktop'ın açık ve `Engine running` durumunda olduğundan emin olun.
-- **Port kullanımda:** `5000` veya `5100` portunu kullanan başka uygulamayı kapatın.
-- **Servis başlamıyor:** `docker compose logs -f <servis_adi>` çıktısını kontrol edin.
-- **İlk açılışta `db-init` durdu:** `Exited (0)` normaldir; görevi başarıyla tamamlamıştır.
-- **Temiz kurulum:** `docker compose down -v` ardından `docker compose up -d`.
