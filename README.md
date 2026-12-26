@@ -52,6 +52,66 @@ Demo kısıtları:
 - Yalnızca `ERP_Demo` veritabanı kullanılır.
 - Kullanıcı oluşturma, kullanıcı yetkilendirme ve firma yönetimi devre dışıdır.
 
+## Modüller ve menüler
+
+ERP Suite’in proje menü kataloğu aşağıdadır. Demo imajının sürümüne ve demo hesabına göre görünen ekranlar değişebilir. Kullanıcı ve firma yönetimi demo ortamında devre dışıdır.
+
+| Ana menü | Alt menüler |
+| --- | --- |
+| Panel | Genel bakış, Rapor Merkezi, İş Akışı Merkezi, AI Asistanı |
+| Satış | Teklifler, Satış Fiyat Listeleri, Ürün Varyantları, Siparişler, İrsaliyeler, Faturalar |
+| CRM | CRM kayıtları, Kampanyalar |
+| Satın Alma | Talepler, Teklif Talepleri (RFQ), Siparişler, Mal Kabul, Alış Faturaları, Fiyat Listeleri, Çerçeve Sözleşmeler |
+| Tedarikçi Yönetimi | Tedarikçi Kartları, Değerlendirmeler, Belgeler, Performans |
+| Stok ve Depo | Stok Durumu, Depolar, Stok Hareketleri, Sayım Fişleri, Transfer Talepleri |
+| Üretim | İş Emirleri, Reçeteler, Rotalar, İş Merkezleri, Fire Türleri, Fire Raporu |
+| Planlama | Talep Tahminleri, Ana Üretim Planı (MPS), MRP, Kapasite Planlama (CRP) |
+| Kalite | Kalite Kontrolleri, Kontrol Planları, Uygunsuzluklar, CAPA |
+| Bakım | Makineler, Bakım Planları, Bakım Emirleri, Arıza Kayıtları, Yedek Parçalar, MTBF/MTTR |
+| Muhasebe | Hesap Planı, Fişler, Mizan, Hesap Ekstresi, Finansal Raporlar, Dönem Kapama, Demirbaşlar, Bütçe, Döviz Kurları |
+| Kasa ve Banka | Hesaplar, İşlemler, Ekstre, Banka Ekstre İçe Aktarma, Mutabakat |
+| Çek ve Senet | Çek/Senetler, Vade Takvimi, Risk ve Öngörü |
+| İnsan Kaynakları | Personel, İzin Talepleri, İzin Bakiyeleri, Puantaj, Bordro, Avans ve Masraf, Departman ve Pozisyonlar |
+| E-Belge | Genel Bakış, Giden/Gelen e-Fatura, e-Arşiv, e-İrsaliye, e-SMM, e-Defter, Mükellef Sorgulama, Entegratörler, Loglar, Ayarlar |
+| Ana Veriler | Ürünler, Cari Hesaplar, Parametreler |
+| Yardım | Yardım İçeriği ve SSS |
+
+Ekranın menüde bulunması, ilgili dış entegrasyonun etkin olduğu anlamına gelmez. E-belge gönderimi gibi işlemler uygun sağlayıcı yapılandırmasına ve ilgili entegrasyonun desteklediği yeteneklere bağlıdır.
+
+## Hangi sektörlerde kullanılabilir?
+
+ERP Suite’in ortak satış, satın alma, stok, üretim ve finans akışları aşağıdaki sektörler için başlangıç noktası sağlar.
+
+| Sektör grubu | Örnek faaliyetler | Öne çıkan modüller |
+| --- | --- | --- |
+| Elektrik ve elektronik | Anahtar-priz, aydınlatma, kablo, elektronik cihaz, beyaz eşya | Üretim, reçete, rota, kalite, seri/lot takibi |
+| Metal ve makine | Metal işleme, kalıp, makine, otomotiv yan sanayi | İş emirleri, MRP, CRP, bakım, kalite |
+| Plastik ve ambalaj | Enjeksiyon, kauçuk, karton, kâğıt, ambalaj | Hammadde, reçete, fire, stok |
+| Tekstil ve mobilya | Hazır giyim, kumaş, ayakkabı, mobilya | Varyantlar, üretim, fason tedarik, depo |
+| Gıda ve tarım | Gıda işleme, süt, içecek, yem, tarımsal ürün ticareti | Lot, depo, kalite, satın alma |
+| Ticaret ve dağıtım | Toptan/perakende, elektrik malzemesi, hırdavat, distribütörlük, ithalat/ihracat | Fiyat listeleri, sipariş, stok, cari, finans |
+| İnşaat ve taahhüt | Yapı malzemeleri, elektrik ve mekanik taahhüt, mühendislik | Satın alma, stok, bütçe, muhasebe |
+| Hizmet ve teknik servis | Yazılım, danışmanlık, bakım, tesis yönetimi, kiralama | CRM, satış, bakım, finans, İK |
+| Lojistik | Depolama, dağıtım, nakliye | Depo, transfer, sevkiyat, cari |
+| Konaklama ve diğer hizmetler | Otel, restoran, eğitim, sağlık kuruluşlarının idari işleri | Finans, satın alma, stok, İK |
+
+Sektöre özel ihtiyaçlar ayrıca değerlendirilmelidir. Örneğin restoranlar için adisyon ve masa yönetimi, oteller için rezervasyon, perakende için POS, lojistik için sefer yönetimi ve taahhüt işleri için hakediş takibi ek çözümler gerektirebilir. Bu liste her sektörün tüm süreçlerinin hazır olduğu anlamına gelmez.
+
+## Önerilen demo senaryoları
+
+1. Elektrik anahtar ve priz üretimi
+2. Plastik enjeksiyon
+3. Tekstil üretimi
+4. Mobilya üretimi
+5. Gıda üretimi
+6. Metal işleme
+7. Makine imalatı
+8. Toptan ticaret
+9. İnşaat ve taahhüt
+10. Teknik servis
+
+Bu senaryolar için örnek ürün, cari, depo, reçete ve iş emri verileri hazırlanabilir. Her senaryonun demo verisine dahil olup olmadığı sürüme göre kontrol edilmelidir.
+
 ## Ortam Değişkenleri (`.env`)
 
 | Değişken | Zorunlu | Varsayılan | Açıklama |
