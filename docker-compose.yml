@@ -1,3 +1,4 @@
+```yaml
 name: erp-suite
 
 x-logging: &default-logging
@@ -18,7 +19,7 @@ x-api-env: &api-env
   Cors__AllowedOrigins__0: "${ERP_PUBLIC_URL:-http://localhost:5100}"
 
 x-api-common: &api-common
-  image: ghcr.io/06br9385/erp-suite-api:${DEMO_TAG:-demo-v1}
+  image: ghcr.io/06br9385/erp-suite-buss-api:${DEMO_TAG:-demo-v1}
   restart: unless-stopped
   logging: *default-logging
   depends_on:
@@ -33,7 +34,7 @@ x-api-common: &api-common
 
 services:
   sqlserver:
-    image: ghcr.io/06br9385/erp-suite-db:${DEMO_TAG:-demo-v1}
+    image: ghcr.io/06br9385/erp-suite-buss-db:${DEMO_TAG:-demo-v1}
     restart: unless-stopped
     logging: *default-logging
     environment:
@@ -55,7 +56,7 @@ services:
       start_period: 20s
 
   db-init:
-    image: ghcr.io/06br9385/erp-suite-db:${DEMO_TAG:-demo-v1}
+    image: ghcr.io/06br9385/erp-suite-buss-db:${DEMO_TAG:-demo-v1}
     logging: *default-logging
     restart: "no"
     depends_on:
@@ -242,7 +243,7 @@ services:
       Services__Gateway: http://gateway:8080
 
   gateway:
-    image: ghcr.io/06br9385/erp-suite-api:${DEMO_TAG:-demo-v1}
+    image: ghcr.io/06br9385/erp-suite-buss-api:${DEMO_TAG:-demo-v1}
     restart: unless-stopped
     logging: *default-logging
     command: ["/app/Erp.Gateway/Erp.Gateway.dll"]
@@ -300,7 +301,7 @@ services:
       - ai
 
   web:
-    image: ghcr.io/06br9385/erp-suite-web:${DEMO_TAG:-demo-v1}
+    image: ghcr.io/06br9385/erp-suite-buss-web:${DEMO_TAG:-demo-v1}
     restart: unless-stopped
     logging: *default-logging
     ports:
@@ -316,3 +317,4 @@ services:
 
 volumes:
   sqlserver_data:
+```
