@@ -56,8 +56,8 @@ jobs:
           file: source/docker/Dockerfile.api
           push: true
           tags: |
-            ghcr.io/06br9385/erp-suite-api:${{ steps.vars.outputs.tag }}
-            ghcr.io/06br9385/erp-suite-api:latest
+            ghcr.io/06br9385/erp-suite-buss-api:${{ steps.vars.outputs.tag }}
+            ghcr.io/06br9385/erp-suite-buss-api:latest
           labels: |
             org.opencontainers.image.source=https://github.com/06br9385/erp_suite_buss
             org.opencontainers.image.revision=${{ github.sha }}
@@ -71,8 +71,8 @@ jobs:
           file: source/docker/Dockerfile.web
           push: true
           tags: |
-            ghcr.io/06br9385/erp-suite-web:${{ steps.vars.outputs.tag }}
-            ghcr.io/06br9385/erp-suite-web:latest
+            ghcr.io/06br9385/erp-suite-buss-web:${{ steps.vars.outputs.tag }}
+            ghcr.io/06br9385/erp-suite-buss-web:latest
           labels: |
             org.opencontainers.image.source=https://github.com/06br9385/erp_suite_buss
             org.opencontainers.image.revision=${{ github.sha }}
@@ -86,10 +86,21 @@ jobs:
           file: source/docker/Dockerfile.db
           push: true
           tags: |
-            ghcr.io/06br9385/erp-suite-db:${{ steps.vars.outputs.tag }}
-            ghcr.io/06br9385/erp-suite-db:latest
+            ghcr.io/06br9385/erp-suite-buss-db:${{ steps.vars.outputs.tag }}
+            ghcr.io/06br9385/erp-suite-buss-db:latest
           labels: |
             org.opencontainers.image.source=https://github.com/06br9385/erp_suite_buss
             org.opencontainers.image.revision=${{ github.sha }}
           cache-from: type=gha,scope=db
           cache-to: type=gha,mode=max,scope=db
+
+      - name: Make container packages public
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          for pkg in erp-suite-buss-api erp-suite-buss-web erp-suite-buss-db; do
+            gh api --method PATCH "/user/packages/container/${pkg}/visibility" -f visibility=public \
+              && echo "Visibility set to public: ${pkg}" \
+              || echo "::warning::Could not set visibility for ${pkg}; set manually in GitHub package settings."
+          done
