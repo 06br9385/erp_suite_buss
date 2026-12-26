@@ -1,0 +1,95 @@
+name: Publish Docker Images
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "GHCR image tag (example: demo-v1)"
+        required: true
+        default: "demo-v1"
+      source_ref:
+        description: "erp_buss source branch"
+        required: true
+        default: "demo"
+  push:
+    tags:
+      - "demo-v*"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          repository: 06br9385/erp_buss
+          ref: ${{ github.event.inputs.source_ref || 'demo' }}
+          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          path: source
+
+      - name: Resolve image tag
+        id: vars
+        shell: bash
+        run: |
+          tag="${{ github.event.inputs.tag || github.ref_name }}"
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          echo "Publishing tag: ${tag}"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push API image
+        uses: docker/build-push-action@v6
+        with:
+          context: source
+          file: source/docker/Dockerfile.api
+          push: true
+          tags: |
+            ghcr.io/06br9385/erp-suite-api:${{ steps.vars.outputs.tag }}
+            ghcr.io/06br9385/erp-suite-api:latest
+          labels: |
+            org.opencontainers.image.source=https://github.com/06br9385/erp_suite_buss
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,mode=max,scope=api
+
+      - name: Build and push Web image
+        uses: docker/build-push-action@v6
+        with:
+          context: source
+          file: source/docker/Dockerfile.web
+          push: true
+          tags: |
+            ghcr.io/06br9385/erp-suite-web:${{ steps.vars.outputs.tag }}
+            ghcr.io/06br9385/erp-suite-web:latest
+          labels: |
+            org.opencontainers.image.source=https://github.com/06br9385/erp_suite_buss
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,mode=max,scope=web
+
+      - name: Build and push Demo DB image
+        uses: docker/build-push-action@v6
+        with:
+          context: source
+          file: source/docker/Dockerfile.db
+          push: true
+          tags: |
+            ghcr.io/06br9385/erp-suite-db:${{ steps.vars.outputs.tag }}
+            ghcr.io/06br9385/erp-suite-db:latest
+          labels: |
+            org.opencontainers.image.source=https://github.com/06br9385/erp_suite_buss
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha,scope=db
+          cache-to: type=gha,mode=max,scope=db

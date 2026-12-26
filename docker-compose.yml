@@ -1,0 +1,318 @@
+name: erp-suite
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-api-env: &api-env
+  ASPNETCORE_ENVIRONMENT: Production
+  ASPNETCORE_URLS: http://+:8080
+  Urls: http://+:8080
+  ConnectionStrings__Default: "Server=sqlserver,1433;Database=ERP_Demo;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;MultipleActiveResultSets=True"
+  Database__MigrateOnStartup: "true"
+  Jwt__Key: "${JWT_KEY}"
+  Jwt__Issuer: Erp.Identity
+  Jwt__Audience: Erp.Clients
+  Cors__AllowedOrigins__0: "${ERP_PUBLIC_URL:-http://localhost:5100}"
+
+x-api-common: &api-common
+  image: ghcr.io/06br9385/erp-suite-api:demo-v1
+  restart: unless-stopped
+  logging: *default-logging
+  depends_on:
+    db-init:
+      condition: service_completed_successfully
+  healthcheck:
+    test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080'"]
+    interval: 5s
+    timeout: 3s
+    retries: 20
+    start_period: 10s
+
+services:
+  sqlserver:
+    image: ghcr.io/06br9385/erp-suite-db:demo-v1
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "${MSSQL_PID:-Express}"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD}"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          if [ -x /opt/mssql-tools18/bin/sqlcmd ]; then SQLCMD=/opt/mssql-tools18/bin/sqlcmd;
+          else SQLCMD=/opt/mssql-tools/bin/sqlcmd; fi;
+          $$SQLCMD -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -C -b -Q "SELECT 1" > /dev/null
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  db-init:
+    image: ghcr.io/06br9385/erp-suite-db:demo-v1
+    logging: *default-logging
+    restart: "no"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD}"
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        set -e
+        SQLCMD=/opt/mssql-tools18/bin/sqlcmd
+        if [ ! -x "$$SQLCMD" ]; then SQLCMD=/opt/mssql-tools/bin/sqlcmd; fi
+        "$$SQLCMD" -S sqlserver -U sa -P "$$MSSQL_SA_PASSWORD" -C -b -Q "
+        IF DB_ID(N'ERP_Demo') IS NULL
+        BEGIN
+            RESTORE DATABASE [ERP_Demo] FROM DISK = N'/var/opt/mssql/backup/ERP_Demo.bak'
+            WITH MOVE N'ERP_Demo' TO N'/var/opt/mssql/data/ERP_Demo.mdf',
+                 MOVE N'ERP_Demo_log' TO N'/var/opt/mssql/data/ERP_Demo_log.ldf',
+                 REPLACE, RECOVERY;
+        END;"
+
+  identity:
+    <<: *api-common
+    command: ["/app/Erp.Identity.Api/Erp.Identity.Api.dll"]
+    environment:
+      <<: *api-env
+      CompanyOnboarding__OwnerFirmCode: ERP003
+      CompanyOnboarding__OwnerAdminUserName: demo
+      CompanyOnboarding__OwnerAdminEmail: demo@erp003.erp.local
+      CompanyOnboarding__OwnerAdminFullName: Demo Yonetici
+      CompanyOnboarding__OwnerCompanyName: ERP Demo
+      CompanyOnboarding__OwnerCompanyShortTitle: Demo
+      DemoMode__Enabled: "true"
+      Seed__OwnerAdminPassword: demo
+
+  product:
+    <<: *api-common
+    command: ["/app/Erp.Product.Api/Erp.Product.Api.dll"]
+    environment: *api-env
+
+  account:
+    <<: *api-common
+    command: ["/app/Erp.Account.Api/Erp.Account.Api.dll"]
+    environment: *api-env
+
+  accounting:
+    <<: *api-common
+    command: ["/app/Erp.Accounting.Api/Erp.Accounting.Api.dll"]
+    environment: *api-env
+
+  cashbank:
+    <<: *api-common
+    command: ["/app/Erp.CashBank.Api/Erp.CashBank.Api.dll"]
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+      accounting:
+        condition: service_healthy
+    environment:
+      <<: *api-env
+      Services__AccountingApi: http://accounting:8080
+
+  cheque:
+    <<: *api-common
+    command: ["/app/Erp.Cheque.Api/Erp.Cheque.Api.dll"]
+    environment:
+      <<: *api-env
+      Services__AccountingApi: http://accounting:8080
+      Services__CashBankApi: http://cashbank:8080
+
+  quality:
+    <<: *api-common
+    command: ["/app/Erp.Quality.Api/Erp.Quality.Api.dll"]
+    environment: *api-env
+
+  maintenance:
+    <<: *api-common
+    command: ["/app/Erp.Maintenance.Api/Erp.Maintenance.Api.dll"]
+    environment: *api-env
+
+  planning:
+    <<: *api-common
+    command: ["/app/Erp.Planning.Api/Erp.Planning.Api.dll"]
+    environment:
+      <<: *api-env
+      Services__ProductApi: http://product:8080
+      Services__InventoryApi: http://inventory:8080
+      Services__ProductionApi: http://production:8080
+      Services__OrderApi: http://order:8080
+      Services__PurchasingApi: http://purchasing:8080
+
+  hr:
+    <<: *api-common
+    command: ["/app/Erp.Hr.Api/Erp.Hr.Api.dll"]
+    environment: *api-env
+
+  crm:
+    <<: *api-common
+    command: ["/app/Erp.Crm.Api/Erp.Crm.Api.dll"]
+    environment: *api-env
+
+  help:
+    <<: *api-common
+    command: ["/app/Erp.Help.Api/Erp.Help.Api.dll"]
+    environment: *api-env
+
+  parameter:
+    <<: *api-common
+    command: ["/app/Erp.Parameter.Api/Erp.Parameter.Api.dll"]
+    environment: *api-env
+
+  quote:
+    <<: *api-common
+    command: ["/app/Erp.Quote.Api/Erp.Quote.Api.dll"]
+    environment:
+      <<: *api-env
+      Services__OrderApi: http://order:8080
+
+  order:
+    <<: *api-common
+    command: ["/app/Erp.Order.Api/Erp.Order.Api.dll"]
+    environment:
+      <<: *api-env
+      Services__DespatchApi: http://despatch:8080
+      Services__InvoiceApi: http://invoice:8080
+
+  despatch:
+    <<: *api-common
+    command: ["/app/Erp.Despatch.Api/Erp.Despatch.Api.dll"]
+    environment:
+      <<: *api-env
+      Services__InvoiceApi: http://invoice:8080
+
+  invoice:
+    <<: *api-common
+    command: ["/app/Erp.Invoice.Api/Erp.Invoice.Api.dll"]
+    environment:
+      <<: *api-env
+      Services__AccountApi: http://account:8080
+
+  purchasing:
+    <<: *api-common
+    command: ["/app/Erp.Purchasing.Api/Erp.Purchasing.Api.dll"]
+    environment:
+      <<: *api-env
+      Services__InventoryApi: http://inventory:8080
+      Services__ParameterApi: http://parameter:8080
+
+  inventory:
+    <<: *api-common
+    command: ["/app/Erp.Inventory.Api/Erp.Inventory.Api.dll"]
+    environment: *api-env
+
+  production:
+    <<: *api-common
+    command: ["/app/Erp.Production.Api/Erp.Production.Api.dll"]
+    environment:
+      <<: *api-env
+      Services__InventoryApi: http://inventory:8080
+      Services__OrderApi: http://order:8080
+
+  edocument:
+    <<: *api-common
+    command: ["/app/Erp.EDocument.Api/Erp.EDocument.Api.dll"]
+    environment:
+      <<: *api-env
+      EDocument__Encryption__Key: "${EDOCUMENT_ENCRYPTION_KEY}"
+      Services__InvoiceApi: http://invoice:8080/
+      Services__AccountApi: http://account:8080/
+      Services__ProductApi: http://product:8080/
+      Services__DespatchApi: http://despatch:8080/
+      Services__PurchasingApi: http://purchasing:8080/
+      Services__ParameterApi: http://parameter:8080/
+
+  ai:
+    <<: *api-common
+    command: ["/app/Erp.Ai.Api/Erp.Ai.Api.dll"]
+    environment:
+      <<: *api-env
+      Ai__Encryption__Key: "${AI_ENCRYPTION_KEY}"
+      Ai__OllamaBaseUrl: "${OLLAMA_BASE_URL:-http://host.docker.internal:11434}"
+      Ai__OpenRouterSiteUrl: "${ERP_PUBLIC_URL:-http://localhost:5100}"
+      Services__Gateway: http://gateway:8080
+
+  gateway:
+    image: ghcr.io/06br9385/erp-suite-api:demo-v1
+    restart: unless-stopped
+    logging: *default-logging
+    command: ["/app/Erp.Gateway/Erp.Gateway.dll"]
+    ports:
+      - "5000:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      Urls: http://+:8080
+      Cors__AllowedOrigins__0: "${ERP_PUBLIC_URL:-http://localhost:5100}"
+      ReverseProxy__Clusters__identity__Destinations__primary__Address: http://identity:8080/
+      ReverseProxy__Clusters__product__Destinations__primary__Address: http://product:8080/
+      ReverseProxy__Clusters__account__Destinations__primary__Address: http://account:8080/
+      ReverseProxy__Clusters__parameter__Destinations__primary__Address: http://parameter:8080/
+      ReverseProxy__Clusters__quote__Destinations__primary__Address: http://quote:8080/
+      ReverseProxy__Clusters__order__Destinations__primary__Address: http://order:8080/
+      ReverseProxy__Clusters__despatch__Destinations__primary__Address: http://despatch:8080/
+      ReverseProxy__Clusters__invoice__Destinations__primary__Address: http://invoice:8080/
+      ReverseProxy__Clusters__purchasing__Destinations__primary__Address: http://purchasing:8080/
+      ReverseProxy__Clusters__inventory__Destinations__primary__Address: http://inventory:8080/
+      ReverseProxy__Clusters__production__Destinations__primary__Address: http://production:8080/
+      ReverseProxy__Clusters__accounting__Destinations__primary__Address: http://accounting:8080/
+      ReverseProxy__Clusters__cashbank__Destinations__primary__Address: http://cashbank:8080/
+      ReverseProxy__Clusters__cheque__Destinations__primary__Address: http://cheque:8080/
+      ReverseProxy__Clusters__quality__Destinations__primary__Address: http://quality:8080/
+      ReverseProxy__Clusters__maintenance__Destinations__primary__Address: http://maintenance:8080/
+      ReverseProxy__Clusters__planning__Destinations__primary__Address: http://planning:8080/
+      ReverseProxy__Clusters__hr__Destinations__primary__Address: http://hr:8080/
+      ReverseProxy__Clusters__crm__Destinations__primary__Address: http://crm:8080/
+      ReverseProxy__Clusters__help__Destinations__primary__Address: http://help:8080/
+      ReverseProxy__Clusters__edocument__Destinations__primary__Address: http://edocument:8080/
+      ReverseProxy__Clusters__ai__Destinations__primary__Address: http://ai:8080/
+    depends_on:
+      - identity
+      - product
+      - account
+      - accounting
+      - cashbank
+      - cheque
+      - quality
+      - maintenance
+      - planning
+      - hr
+      - crm
+      - help
+      - parameter
+      - quote
+      - order
+      - despatch
+      - invoice
+      - purchasing
+      - inventory
+      - production
+      - edocument
+      - ai
+
+  web:
+    image: ghcr.io/06br9385/erp-suite-web:demo-v1
+    restart: unless-stopped
+    logging: *default-logging
+    ports:
+      - "5100:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      Urls: http://+:8080
+      Api__GatewayBaseUrl: http://gateway:8080
+      DemoMode__Enabled: "true"
+    depends_on:
+      - gateway
+
+volumes:
+  sqlserver_data:
