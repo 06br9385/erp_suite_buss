@@ -1,6 +1,12 @@
 # ERP Suite — Docker Kurulum Paketi
 
-Bu depo, ERP Suite uygulamasını Docker ile kendi bilgisayarınıza kurmanız için hazırlanmıştır. İmajlar GitHub Container Registry (GHCR) üzerinden çekilir; kaynak kod bu depoda yer almaz.
+Bu depo, ERP Suite uygulamasını Docker ile kendi bilgisayarınıza kurmanız için hazırlanmıştır. İmajlar GitHub Container Registry (GHCR) üzerinden herkese açık olarak çekilir; kaynak kod bu depoda yer almaz.
+
+Kullanılan imajlar:
+
+- `ghcr.io/06br9385/erp-suite-buss-api:demo-v1` (API servisleri + Gateway)
+- `ghcr.io/06br9385/erp-suite-buss-web:demo-v1` (Web arayüzü)
+- `ghcr.io/06br9385/erp-suite-buss-db:demo-v1` (SQL Server + demo veritabanı)
 
 ## Gereksinimler
 

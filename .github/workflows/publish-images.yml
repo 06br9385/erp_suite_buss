@@ -93,14 +93,3 @@ jobs:
             org.opencontainers.image.revision=${{ github.sha }}
           cache-from: type=gha,scope=db
           cache-to: type=gha,mode=max,scope=db
-
-      - name: Make container packages public
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        shell: bash
-        run: |
-          for pkg in erp-suite-buss-api erp-suite-buss-web erp-suite-buss-db; do
-            gh api --method PATCH "/user/packages/container/${pkg}/visibility" -f visibility=public \
-              && echo "Visibility set to public: ${pkg}" \
-              || echo "::warning::Could not set visibility for ${pkg}; set manually in GitHub package settings."
-          done
