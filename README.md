@@ -80,6 +80,21 @@ docker compose pull
 docker compose up -d
 ```
 
+<img width="670" height="812" alt="image" src="https://github.com/user-attachments/assets/a8252371-84c1-4dfb-81c4-4f5049541048" />
+
+<img width="1912" height="862" alt="image" src="https://github.com/user-attachments/assets/9c071469-79b9-4bf2-8741-585dd49688d5" />
+
+<img width="1910" height="852" alt="image" src="https://github.com/user-attachments/assets/4ca7b833-01f9-4de8-ad3b-eba8e93408d5" />
+
+<img width="1902" height="857" alt="image" src="https://github.com/user-attachments/assets/867facf5-bc9e-43c7-8b80-3e7ce458ab0c" />
+
+<img width="1895" height="860" alt="image" src="https://github.com/user-attachments/assets/c66299bd-16cb-464b-a322-0c5a26edee53" />
+
+<img width="1887" height="857" alt="image" src="https://github.com/user-attachments/assets/31ffbbad-9a39-4c82-a4a7-6572a42164c2" />
+
+<img width="1901" height="856" alt="image" src="https://github.com/user-attachments/assets/79753237-b971-4e41-9f64-e08b2a6e8098" />
+
+
 Veritabanı dahil tüm yerel verileri silip sıfırdan başlatmak için:
 
 ```bash
