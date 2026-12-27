@@ -19,6 +19,7 @@ x-api-env: &api-env
 
 x-api-common: &api-common
   image: ghcr.io/06br9385/erp-suite-buss-api:${DEMO_TAG:-demo-v1}
+  pull_policy: always
   restart: unless-stopped
   logging: *default-logging
   depends_on:
@@ -34,6 +35,7 @@ x-api-common: &api-common
 services:
   sqlserver:
     image: ghcr.io/06br9385/erp-suite-buss-db:${DEMO_TAG:-demo-v1}
+    pull_policy: always
     restart: unless-stopped
     logging: *default-logging
     environment:
@@ -56,6 +58,7 @@ services:
 
   db-init:
     image: ghcr.io/06br9385/erp-suite-buss-db:${DEMO_TAG:-demo-v1}
+    pull_policy: always
     logging: *default-logging
     restart: "no"
     depends_on:
@@ -243,6 +246,7 @@ services:
 
   gateway:
     image: ghcr.io/06br9385/erp-suite-buss-api:${DEMO_TAG:-demo-v1}
+    pull_policy: always
     restart: unless-stopped
     logging: *default-logging
     command: ["/app/Erp.Gateway/Erp.Gateway.dll"]
@@ -301,6 +305,7 @@ services:
 
   web:
     image: ghcr.io/06br9385/erp-suite-buss-web:${DEMO_TAG:-demo-v1}
+    pull_policy: always
     restart: unless-stopped
     logging: *default-logging
     ports:

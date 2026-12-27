@@ -27,12 +27,13 @@ Copy-Item .env.example .env
 cp .env.example .env
 ```
 
-3. İmajları indirip servisleri başlatın:
+3. Servisleri başlatın:
 
 ```bash
-docker compose pull
 docker compose up -d
 ```
+
+> **Not:** `docker-compose.yml` içinde `pull_policy: always` tanımlıdır. Bu sayede `docker compose up -d` her çalıştırıldığında GHCR'deki güncel imajlar kontrol edilir, gerekiyorsa indirilir ve değişen servisler yeniden başlatılır. İsterseniz imajları önceden indirmek için `docker compose pull` komutunu ayrıca kullanabilirsiniz.
 
 İlk başlatmada SQL Server'ın hazır olması ve `ERP_Demo` veritabanının geri yüklenmesi 1–2 dakika sürebilir. Durumu izlemek için:
 
@@ -50,9 +51,10 @@ docker compose down
 Yeni sürüme güncellemek için:
 
 ```bash
-docker compose pull
 docker compose up -d
 ```
+
+`pull_policy: always` sayesinde GHCR'deki güncel imajlar otomatik çekilir ve değişen konteynerler yeniden oluşturulur. İsterseniz güncellemeyi önceden indirmek için ayrıca `docker compose pull` çalıştırabilirsiniz.
 
 Veritabanı dahil tüm yerel verileri silip sıfırdan başlatmak için:
 
