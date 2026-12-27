@@ -112,6 +112,33 @@ services:
         if [ ! -x "$$SQLCMD" ]; then SQLCMD=/opt/mssql-tools/bin/sqlcmd; fi
         "$$SQLCMD" -S sqlserver -U sa -P "$$MSSQL_SA_PASSWORD" -C -b -d ERP_Demo -i /reset.sql
 
+  # Base katalog seed'i (Rebul): imaj icindeki /seed script'ini sema
+  # hazir olduktan sonra calistirir. Idempotent - her "up"'ta guvenle kosar.
+  db-seed:
+    image: ghcr.io/06br9385/erp-suite-db:${DEMO_TAG:-demo-v14}
+    logging: *default-logging
+    restart: "no"
+    depends_on:
+      product:
+        condition: service_healthy
+      account:
+        condition: service_healthy
+      inventory:
+        condition: service_healthy
+    environment:
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD}"
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        set -e
+        if [ ! -f /seed/seed-rebul-catalog.sql ]; then
+          echo "Seed script imajda yok, atlaniyor."
+          exit 0
+        fi
+        SQLCMD=/opt/mssql-tools18/bin/sqlcmd
+        if [ ! -x "$$SQLCMD" ]; then SQLCMD=/opt/mssql-tools/bin/sqlcmd; fi
+        "$$SQLCMD" -S sqlserver -U sa -P "$$MSSQL_SA_PASSWORD" -C -b -d ERP_Demo -i /seed/seed-rebul-catalog.sql
+
   identity:
     <<: *api-common
     command: ["/app/Erp.Identity.Api/Erp.Identity.Api.dll"]
