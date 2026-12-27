@@ -90,6 +90,28 @@ services:
           END;"
         fi
 
+  # Tanim verilerini koruyup hareket/belge verilerini sifirlar.
+  # Kullanim: docker compose --profile tools run --rm db-reset
+  db-reset:
+    image: ghcr.io/06br9385/erp-suite-db:${DEMO_TAG:-demo-v9}
+    profiles: ["tools"]
+    logging: *default-logging
+    restart: "no"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD}"
+    volumes:
+      - ./db/reset-demo-data.sql:/reset.sql:ro
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        set -e
+        SQLCMD=/opt/mssql-tools18/bin/sqlcmd
+        if [ ! -x "$$SQLCMD" ]; then SQLCMD=/opt/mssql-tools/bin/sqlcmd; fi
+        "$$SQLCMD" -S sqlserver -U sa -P "$$MSSQL_SA_PASSWORD" -C -b -d ERP_Demo -i /reset.sql
+
   identity:
     <<: *api-common
     command: ["/app/Erp.Identity.Api/Erp.Identity.Api.dll"]
