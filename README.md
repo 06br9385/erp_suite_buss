@@ -60,6 +60,7 @@ docker compose up -d
 Veritabanı dahil tüm yerel verileri silip sıfırdan başlatmak için:
 
 ```bash
+git pull
 docker compose down -v
 docker compose up -d
 ```
