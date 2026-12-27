@@ -51,6 +51,7 @@ docker compose down
 Yeni sürüme güncellemek için:
 
 ```bash
+git pull
 docker compose up -d
 ```
 
