@@ -148,9 +148,9 @@ Bu senaryolar için örnek ürün, cari, depo, reçete ve iş emri verileri haz�
 | `MSSQL_PID` | Hayır | `Express` | SQL Server sürümü |
 | `OLLAMA_BASE_URL` | Hayır | `http://host.docker.internal:11434` | Yerel Ollama adresi (isteğe bağlı) |
 
+## Ekran Görüntüleri
 
-
-<img width="670" height="812" alt="image" src="https://github.com/user-attachments/assets/a8252371-84c1-4dfb-81c4-4f5049541048" />
+<img width="690" height="782" alt="image" src="https://github.com/user-attachments/assets/a29ebefc-124f-4c60-b6fd-2365ad3d5938" />
 
 <img width="1912" height="862" alt="image" src="https://github.com/user-attachments/assets/9c071469-79b9-4bf2-8741-585dd49688d5" />
 
