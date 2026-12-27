@@ -192,6 +192,7 @@ services:
     environment:
       <<: *api-env
       Services__InvoiceApi: http://invoice:8080
+      Services__InventoryApi: http://inventory:8080
 
   invoice:
     <<: *api-common
