@@ -66,20 +66,29 @@ services:
         condition: service_healthy
     environment:
       MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD}"
+      DEMO_RESTORE_BACKUP: "${DEMO_RESTORE_BACKUP:-false}"
     entrypoint: ["/bin/bash", "-c"]
     command:
       - |
         set -e
         SQLCMD=/opt/mssql-tools18/bin/sqlcmd
         if [ ! -x "$$SQLCMD" ]; then SQLCMD=/opt/mssql-tools/bin/sqlcmd; fi
-        "$$SQLCMD" -S sqlserver -U sa -P "$$MSSQL_SA_PASSWORD" -C -b -Q "
-        IF DB_ID(N'ERP_Demo') IS NULL
-        BEGIN
-            RESTORE DATABASE [ERP_Demo] FROM DISK = N'/var/opt/mssql/backup/ERP_Demo.bak'
-            WITH MOVE N'ERP_Demo' TO N'/var/opt/mssql/data/ERP_Demo.mdf',
-                 MOVE N'ERP_Demo_log' TO N'/var/opt/mssql/data/ERP_Demo_log.ldf',
-                 REPLACE, RECOVERY;
-        END;"
+        if [ "$$DEMO_RESTORE_BACKUP" = "true" ]; then
+          "$$SQLCMD" -S sqlserver -U sa -P "$$MSSQL_SA_PASSWORD" -C -b -Q "
+          IF DB_ID(N'ERP_Demo') IS NULL
+          BEGIN
+              RESTORE DATABASE [ERP_Demo] FROM DISK = N'/var/opt/mssql/backup/ERP_Demo.bak'
+              WITH MOVE N'ERP_Demo' TO N'/var/opt/mssql/data/ERP_Demo.mdf',
+                   MOVE N'ERP_Demo_log' TO N'/var/opt/mssql/data/ERP_Demo_log.ldf',
+                   REPLACE, RECOVERY;
+          END;"
+        else
+          "$$SQLCMD" -S sqlserver -U sa -P "$$MSSQL_SA_PASSWORD" -C -b -Q "
+          IF DB_ID(N'ERP_Demo') IS NULL
+          BEGIN
+              CREATE DATABASE [ERP_Demo];
+          END;"
+        fi
 
   identity:
     <<: *api-common
