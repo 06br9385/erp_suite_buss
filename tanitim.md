@@ -10,35 +10,35 @@ Kurulum ve demo erişimi için [README](README.md) sayfasına, gerçek ekran gö
 ## 🚀 Kendi Kendini İyileştiren ERP
 
 <p align="center">
-  <img src="docs/self-healing-flow.svg" alt="Kendi Kendini İyileştiren ERP akışı: talep, ticket, GitHub board, AI destekli çözüm ve deploy" width="100%" />
+  <img src="docs/self-healing-flow.svg" alt="Kendi Kendini İyileştiren ERP akışı: talep, ticket, görev panosu, AI destekli çözüm ve yayın" width="100%" />
 </p>
 
 > **Hata bildirmek artık işin sonu değil; düzeltmenin başlangıcı.**
 
-**ERP Suite sadece hata kaydetmez; kullanıcı talebini geliştiricinin ve AI ajanlarının doğrudan çalışabileceği bir işe dönüştürür.**
+**ERP Suite sadece hata kaydetmez; kullanıcı talebini AI destekli geliştirme akışının doğrudan çalışabileceği bir işe dönüştürür.**
 
-Kullanıcı ERP içindeki Yardım ekranından bir hata ya da iyileştirme talebi açar. ERP Suite bu talebi kendi firma koduyla (`[ERP003]`, `[ERP001]` gibi) GitHub board'una taşır. Board'a düşen işi geliştirici veya GitHub Copilot gibi AI destekli kodlama ajanları çözer; çözüm deploy edilir ve süreç kullanıcıya geri döner.
+Kullanıcı ERP içindeki Yardım ekranından bir hata ya da iyileştirme talebi açar. ERP Suite bu talebi kendi firma koduyla (`[ERP003]`, `[ERP001]` gibi) görev panosuna taşır. Panoya düşen iş AI destekli geliştirme araçları veya geliştiriciler tarafından ele alınır; çözüm yayına alınır ve süreç kullanıcıya geri döner.
 
 ### Nasıl çalışır?
 
 1. **Talep** — Kullanıcı ERP içindeki Yardım ekranından hata veya iyileştirme ticket'ı açar.
 2. **Firma kodlu ticket** — Ticket başlığı `[FIRMA_KODU] [Hata] ...` biçiminde otomatik etiketlenir.
-3. **GitHub board** — Ticket, GitHub Issues ve Projects v2 panosuna issue olarak düşer. Farklı firmaların işleri aynı panoda `[ERP001]`, `[ERP003]` gibi firma kodlarıyla net biçimde ayrılır.
-4. **Çözüm** — İş; geliştirici ya da AI destekli bir ajan tarafından board'dan alınır, kodlanır ve test edilir.
-5. **Kapalı döngü** — Board'daki durum ve yorumlar ERP ticket'ına geri akar; çözüm deploy edildiğinde kullanıcı sonucu kendi ERP ekranında görür.
+3. **Görev panosu** — Ticket, görev panosuna iş kaydı olarak düşer. Farklı firmaların işleri aynı panoda `[ERP001]`, `[ERP003]` gibi firma kodlarıyla net biçimde ayrılır.
+4. **Çözüm** — İş; AI destekli geliştirme araçları ya da geliştiriciler tarafından panodan alınır, kodlanır ve test edilir.
+5. **Kapalı döngü** — Panodaki durum ve yorumlar ERP ticket'ına geri akar; çözüm yayına alındığında kullanıcı sonucu kendi ERP ekranında görür.
 
 ### Öne çıkanlar
 
-- **Uçtan uca akış:** Talep → issue → çözüm → deploy; hepsi tek bir izlenebilir hatta.
-- **Firma bazlı izlenebilirlik:** Her ticket kendi firma koduyla başlar (`[ERP001]`, `[ERP003]`). Aynı board'a düşen işler karışmaz.
-- **Çok kiracılı yapıya hazır:** Her kurulum kendi GitHub token'ını ve repo/project ayarını `help.Settings` üzerinden kullanır; token deploy dosyalarına yazılmak zorunda kalmaz.
-- **İnsan + AI işbirliği:** Aynı board hem geliştiriciler hem de AI kodlama ajanları için tek doğruluk kaynağıdır.
-- **Şeffaf iletişim:** GitHub issue yorumları ERP ticket'ında görünür; kullanıcı gelişmeleri ERP'den takip eder.
-- **Hazır entegrasyon:** Yardım modülü kutudan çıkar; GitHub bağlantısı yapılandırıldığında çalışmaya başlar.
+- **Uçtan uca akış:** Talep → iş kaydı → çözüm → yayın; hepsi tek bir izlenebilir hatta.
+- **Firma bazlı izlenebilirlik:** Her ticket kendi firma koduyla başlar (`[ERP001]`, `[ERP003]`). Aynı panoya düşen işler karışmaz.
+- **Çok kiracılı yapıya hazır:** Her kurulum kendi entegrasyon token'ını ve proje ayarını `help.Settings` üzerinden kullanır; token deploy dosyalarına yazılmak zorunda kalmaz.
+- **İnsan + AI işbirliği:** Aynı görev panosu hem geliştiriciler hem de AI destekli araçlar için tek doğruluk kaynağıdır.
+- **Şeffaf iletişim:** Görev panosu yorumları ERP ticket'ında görünür; kullanıcı gelişmeleri ERP'den takip eder.
+- **Hazır entegrasyon:** Yardım modülü kutudan çıkar; pano bağlantısı yapılandırıldığında çalışmaya başlar.
 
 ### Bu neden farklı?
 
-Geleneksel ERP'lerde hata bildirimi bir kayıt olarak kalır; düzeltme süreci e-posta, toplantı ve ayrı bir issue takip sistemine dağılır. ERP Suite'te ticket, doğrudan geliştirme akışının giriş noktasıdır. Doğru firma bağlamı ve açıklamayla GitHub board'una düşer; AI ajanları veya geliştiriciler işi board'dan alıp çözebilir. Sonuç: **daha kısa geri bildirim döngüsü, daha az kaybolan bilgi ve daha hızlı iyileşen bir ERP.**
+Geleneksel ERP'lerde hata bildirimi bir kayıt olarak kalır; düzeltme süreci e-posta, toplantı ve ayrı bir takip sistemine dağılır. ERP Suite'te ticket, doğrudan geliştirme akışının giriş noktasıdır. Doğru firma bağlamı ve açıklamayla görev panosuna düşer; AI destekli araçlar veya geliştiriciler işi panodan alıp çözebilir. Sonuç: **daha kısa geri bildirim döngüsü, daha az kaybolan bilgi ve daha hızlı iyileşen bir ERP.**
 
 ## 🤖 ERP'nin İçindeki AI Asistan: Sor, Gör, Onayla, Uygula
 
