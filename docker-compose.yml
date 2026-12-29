@@ -18,7 +18,7 @@ x-api-env: &api-env
   Cors__AllowedOrigins__0: "${ERP_PUBLIC_URL:-http://localhost:5100}"
 
 x-api-common: &api-common
-  image: ghcr.io/06br9385/erp-suite-api:${DEMO_TAG:-demo-v23}
+  image: ghcr.io/06br9385/erp-suite-api:${DEMO_TAG:-demo-v24}
   pull_policy: always
   restart: unless-stopped
   logging: *default-logging
@@ -34,7 +34,7 @@ x-api-common: &api-common
 
 services:
   sqlserver:
-    image: ghcr.io/06br9385/erp-suite-db:${DEMO_TAG:-demo-v23}
+    image: ghcr.io/06br9385/erp-suite-db:${DEMO_TAG:-demo-v24}
     pull_policy: always
     restart: unless-stopped
     logging: *default-logging
@@ -57,7 +57,7 @@ services:
       start_period: 20s
 
   db-init:
-    image: ghcr.io/06br9385/erp-suite-db:${DEMO_TAG:-demo-v23}
+    image: ghcr.io/06br9385/erp-suite-db:${DEMO_TAG:-demo-v24}
     pull_policy: always
     logging: *default-logging
     restart: "no"
@@ -93,7 +93,7 @@ services:
   # Tanim verilerini koruyup hareket/belge verilerini sifirlar.
   # Kullanim: docker compose --profile tools run --rm db-reset
   db-reset:
-    image: ghcr.io/06br9385/erp-suite-db:${DEMO_TAG:-demo-v23}
+    image: ghcr.io/06br9385/erp-suite-db:${DEMO_TAG:-demo-v24}
     profiles: ["tools"]
     logging: *default-logging
     restart: "no"
@@ -115,7 +115,7 @@ services:
   # Base katalog seed'i (Rebul): imaj icindeki /seed script'ini sema
   # hazir olduktan sonra calistirir. Idempotent - her "up"'ta guvenle kosar.
   db-seed:
-    image: ghcr.io/06br9385/erp-suite-db:${DEMO_TAG:-demo-v23}
+    image: ghcr.io/06br9385/erp-suite-db:${DEMO_TAG:-demo-v24}
     logging: *default-logging
     restart: "no"
     depends_on:
@@ -304,7 +304,7 @@ services:
       Services__Gateway: http://gateway:8080
 
   gateway:
-    image: ghcr.io/06br9385/erp-suite-api:${DEMO_TAG:-demo-v23}
+    image: ghcr.io/06br9385/erp-suite-api:${DEMO_TAG:-demo-v24}
     pull_policy: always
     restart: unless-stopped
     logging: *default-logging
@@ -363,7 +363,7 @@ services:
       - ai
 
   web:
-    image: ghcr.io/06br9385/erp-suite-web:${DEMO_TAG:-demo-v23}
+    image: ghcr.io/06br9385/erp-suite-web:${DEMO_TAG:-demo-v24}
     pull_policy: always
     restart: unless-stopped
     logging: *default-logging
