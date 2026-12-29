@@ -1,5 +1,8 @@
 # ERP Suite — Ürün Tanıtımı ve Özellikleri
 
+> ### Kendi kendine çalışan ERP.
+> **Uygulamayla birlikte yazılım ekibine ve beyaz yakaya veda edin.**
+>
 > ERP Suite öne çıkan yetenekleri: kendi kendini iyileştiren geliştirme akışı, ERP içindeki AI Asistan, modüller ve hedef sektörler.
 
 Kurulum ve demo erişimi için [README](README.md) sayfasına, gerçek ekran görüntüleri için [Uygulama Görselleri Galerisi](uygulama-gorselleri.md) sayfasına göz atın.

@@ -1,5 +1,8 @@
 # ERP Suite — Demo Kurulumu (Docker)
 
+> ### Kendi kendine çalışan ERP.
+> **Uygulamayla birlikte yazılım ekibine ve beyaz yakaya veda edin.**
+>
 > **Satıştan üretime, muhasebeden e-belgeye ERP'nin tamamını tek komutla keşfedin.** Kurulum gerektirmez, kaynak koda ihtiyaç duymaz; dakikalar içinde kendi demo ortamınızı çalıştırın.
 >
 > **Üstelik ERP içindeki AI Asistan canlı verilerinizle çalışır, yazma işlemlerini onayınızla uygular; hata ve iyileştirme talepleri GitHub board'u üzerinden kendi kendini iyileştiren geliştirme akışına düşer.**
