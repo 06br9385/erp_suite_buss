@@ -2,6 +2,8 @@
 
 Bu depo, ERP Suite demo ortamını **kaynak koda ihtiyaç duymadan** hazır public Docker imajlarıyla çalıştırmak için gerekli kurulum dosyalarını içerir.
 
+> 🖼️ **Uygulama içinden ekran görüntüleri ve AI Asistan akışı:** [Uygulama Görselleri Galerisi →](uygulama-gorselleri.md)
+
 ## 🚀 Kendi Kendini İyileştiren ERP
 
 <p align="center">
@@ -34,6 +36,35 @@ Kullanıcı ERP içindeki Yardım ekranından bir hata ya da iyileştirme talebi
 ### Bu neden farklı?
 
 Geleneksel ERP'lerde hata bildirimi bir kayıt olarak kalır; düzeltme süreci e-posta, toplantı ve ayrı bir issue takip sistemine dağılır. ERP Suite'te ticket, doğrudan geliştirme akışının giriş noktasıdır. Doğru firma bağlamı ve açıklamayla GitHub board'una düşer; AI ajanları veya geliştiriciler işi board'dan alıp çözebilir. Sonuç: **daha kısa geri bildirim döngüsü, daha az kaybolan bilgi ve daha hızlı iyileşen bir ERP.**
+
+## 🤖 ERP'nin İçindeki AI Asistan: Sor, Gör, Onayla, Uygula
+
+<p align="center">
+  <img src="docs/ai-assistant.svg" alt="ERP Suite AI Asistan akışı: doğal dil sorusu, canlı ERP araçları, onay kartı ve güvenli kayıt" width="100%" />
+</p>
+
+> **ERP verilerinizle konuşan, ama sizin onayınız olmadan tek satır yazmayan bir asistan.**
+
+ERP Suite'in AI Asistanı, ERP'nin içine gömülü gerçek bir çalışma arkadaşı gibi davranır. Doğal dille soru sorarsınız; asistan canlı stok, cari, satış, satın alma, üretim, muhasebe, kasa/banka, İK, CRM ve e-belge verilerine araçlar üzerinden erişir. Hazır bir cevap ezberlemek yerine **sizin ERP'nizden gelen güncel veriyle** yanıtlar.
+
+### Neler yapabilir?
+
+- **Canlı veriyi okur:** “Stokta azalan ürünler hangileri?”, “Bu cariye ait son faturalar neler?”, “Açık siparişlerin durumu ne?” gibi soruları saniyeler içinde yanıtlar.
+- **27 modülde araç kullanır:** Satış, satın alma, stok, üretim, planlama, kalite, bakım, muhasebe, kasa/banka, çek/senet, İK, CRM, e-belge, kimlik ve yardım modülleri. İhtiyaç duyduğu modülün araçlarını oturuma kendisi yükler.
+- **İşlemi hazırlar, sizin onayınıza sunar:** Depo, ürün, teklif, sipariş, irsaliye, fatura, stok hareketi, tahsilat gibi yazma işlemleri doğrudan uygulanmaz; risk seviyesi ve özetiyle bir **onay kartı** oluşturur.
+- **Onay almadan yazmaz:** Siz **Onayla** demeden ERP'ye hiçbir kayıt yapılmaz. Onay yalnızca öneriyi oluşturan kullanıcıya aittir ve süre sonunda geçersiz olur.
+- **Yetkilerinizle çalışır:** Okuma araçları da yazma işlemleri de kullanıcının kendi yetkileriyle sınırlıdır; yalnızca görebildiğiniz verilere erişir.
+- **Sohbeti hatırlar, geçmişi takip eder:** İşlem geçmişi, onay işlemleri ve sonuçları AI Asistan panelinden izlenebilir.
+
+### Güvenlik ve esneklik
+
+- **AES-256-GCM şifreli API anahtarı:** Sağlayıcı anahtarı firma veritabanında şifreli saklanır; yanıtlarda, sayfa kaynağında ve loglarda açık metin olarak görünmez.
+- **Esnek sağlayıcı seçimi:** OpenRouter ücretsiz araç destekli modeller, yerel Ollama modelleri ve OpenAI, Anthropic, Google Gemini, Groq, DeepSeek, Mistral, xAI, Cerebras, Azure OpenAI gibi sağlayıcılar.
+- **İnsan dostu arayüz:** Türkçe, kısa ve net yanıtlar; modül bazlı araç yükleme; onay kartları ve işlem geçmişi tek ekranda.
+
+### Gerçek akıştan ekranlar
+
+AI Asistan'ın API anahtarı kurulumundan bir depo oluşturma işleminin onaylanmasına kadar gerçek ekran görüntüleri için [Uygulama Görselleri Galerisi](uygulama-gorselleri.md) sayfasına göz atın.
 
 ## Gereksinimler
 
@@ -185,19 +216,9 @@ Bu senaryolar için örnek ürün, cari, depo, reçete ve iş emri verileri haz�
 
 ## Ekran Görüntüleri
 
-<img width="690" height="782" alt="image" src="https://github.com/user-attachments/assets/a29ebefc-124f-4c60-b6fd-2365ad3d5938" />
+Uygulamanın giriş ekranı, paneli ve AI Asistan akışına ait tüm gerçek ekran görüntüleri ayrı galeri sayfasında:
 
-<img width="1912" height="862" alt="image" src="https://github.com/user-attachments/assets/9c071469-79b9-4bf2-8741-585dd49688d5" />
-
-<img width="1910" height="852" alt="image" src="https://github.com/user-attachments/assets/4ca7b833-01f9-4de8-ad3b-eba8e93408d5" />
-
-<img width="1902" height="857" alt="image" src="https://github.com/user-attachments/assets/867facf5-bc9e-43c7-8b80-3e7ce458ab0c" />
-
-<img width="1895" height="860" alt="image" src="https://github.com/user-attachments/assets/c66299bd-16cb-464b-a322-0c5a26edee53" />
-
-<img width="1887" height="857" alt="image" src="https://github.com/user-attachments/assets/31ffbbad-9a39-4c82-a4a7-6572a42164c2" />
-
-<img width="1901" height="856" alt="image" src="https://github.com/user-attachments/assets/79753237-b971-4e41-9f64-e08b2a6e8098" />
+### [🖼️ Uygulama Görselleri Galerisi →](uygulama-gorselleri.md)
 
 
 
