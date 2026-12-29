@@ -2,7 +2,81 @@
 
 Bu depo, ERP Suite demo ortamını **kaynak koda ihtiyaç duymadan** hazır public Docker imajlarıyla çalıştırmak için gerekli kurulum dosyalarını içerir.
 
-> 🖼️ **Uygulama içinden ekran görüntüleri ve AI Asistan akışı:** [Uygulama Görselleri Galerisi →](uygulama-gorselleri.md)
+## Gereksinimler
+
+- Docker Desktop (Windows / macOS) veya Docker Engine + Docker Compose v2 (Linux)
+- `5000` (API Gateway) ve `5100` (Web arayüzü) portlarının boş olması
+
+## Hızlı Kurulum
+
+1. Bu depoyu indirin (`git clone`) ve klasörün içine girin:
+
+```bash
+cd erp_suite_buss
+```
+
+2. `.env.example` dosyasını `.env` olarak kopyalayın ve değerleri doldurun:
+
+**Windows (PowerShell):**
+```powershell
+Copy-Item .env.example .env
+```
+
+**Linux / macOS:**
+```bash
+cp .env.example .env
+```
+
+3. Servisleri başlatın:
+
+```bash
+docker compose up -d
+```
+
+> **Not:** `docker-compose.yml` içinde `pull_policy: always` tanımlıdır. Bu sayede `docker compose up -d` her çalıştırıldığında GHCR'deki güncel imajlar kontrol edilir, gerekiyorsa indirilir ve değişen servisler yeniden başlatılır. İsterseniz imajları önceden indirmek için `docker compose pull` komutunu ayrıca kullanabilirsiniz.
+
+İlk başlatmada SQL Server'ın hazır olması ve `ERP_Demo` veritabanının geri yüklenmesi 1–2 dakika sürebilir. Durumu izlemek için:
+
+```bash
+docker compose ps
+```
+
+## Durdurma, Güncelleme ve Sıfırlama
+
+Servisleri durdurmak için (veritabanı korunur):
+
+```bash
+docker compose down
+```
+
+Yeni sürüme güncellemek için:
+
+```bash
+git pull
+docker compose up -d
+```
+
+`pull_policy: always` sayesinde GHCR'deki güncel imajlar otomatik çekilir ve değişen konteynerler yeniden oluşturulur. İsterseniz güncellemeyi önceden indirmek için ayrıca `docker compose pull` çalıştırabilirsiniz.
+
+Veritabanı dahil tüm yerel verileri silip sıfırdan başlatmak için:
+
+```bash
+git pull
+docker compose down -v
+docker compose up -d
+```
+
+## Erişim ve Demo Bilgileri
+
+- **Web Arayüzü:** `http://localhost:5100`
+- **API Gateway:** `http://localhost:5000`
+- **Kullanıcı Adı:** `demo`
+- **Şifre:** `demo`
+- **Firma Kodu:** `ERP003`
+
+Demo kısıtları:
+- Yalnızca `ERP_Demo` veritabanı kullanılır.
+- Kullanıcı oluşturma, kullanıcı yetkilendirme ve firma yönetimi devre dışıdır.
 
 ## 🚀 Kendi Kendini İyileştiren ERP
 
@@ -65,81 +139,6 @@ ERP Suite'in AI Asistanı, ERP'nin içine gömülü gerçek bir çalışma arkad
 ### Gerçek akıştan ekranlar
 
 AI Asistan'ın API anahtarı kurulumundan bir depo oluşturma işleminin onaylanmasına kadar gerçek ekran görüntüleri için [Uygulama Görselleri Galerisi](uygulama-gorselleri.md) sayfasına göz atın.
-
-## Gereksinimler
-
-- Docker Desktop (Windows / macOS) veya Docker Engine + Docker Compose v2 (Linux)
-- `5000` (API Gateway) ve `5100` (Web arayüzü) portlarının boş olması
-
-## Hızlı Kurulum
-
-1. Bu depoyu indirin (`git clone`) ve klasörün içine girin:
-
-```bash
-cd erp_suite_buss
-```
-
-2. `.env.example` dosyasını `.env` olarak kopyalayın ve değerleri doldurun:
-
-**Windows (PowerShell):**
-```powershell
-Copy-Item .env.example .env
-```
-
-**Linux / macOS:**
-```bash
-cp .env.example .env
-```
-
-3. Servisleri başlatın:
-
-```bash
-docker compose up -d
-```
-
-> **Not:** `docker-compose.yml` içinde `pull_policy: always` tanımlıdır. Bu sayede `docker compose up -d` her çalıştırıldığında GHCR'deki güncel imajlar kontrol edilir, gerekiyorsa indirilir ve değişen servisler yeniden başlatılır. İsterseniz imajları önceden indirmek için `docker compose pull` komutunu ayrıca kullanabilirsiniz.
-
-İlk başlatmada SQL Server'ın hazır olması ve `ERP_Demo` veritabanının geri yüklenmesi 1–2 dakika sürebilir. Durumu izlemek için:
-
-```bash
-docker compose ps
-```
-## Durdurma, Güncelleme ve Sıfırlama
-
-Servisleri durdurmak için (veritabanı korunur):
-
-```bash
-docker compose down
-```
-
-Yeni sürüme güncellemek için:
-
-```bash
-git pull
-docker compose up -d
-```
-
-`pull_policy: always` sayesinde GHCR'deki güncel imajlar otomatik çekilir ve değişen konteynerler yeniden oluşturulur. İsterseniz güncellemeyi önceden indirmek için ayrıca `docker compose pull` çalıştırabilirsiniz.
-
-Veritabanı dahil tüm yerel verileri silip sıfırdan başlatmak için:
-
-```bash
-git pull
-docker compose down -v
-docker compose up -d
-```
-
-## Erişim ve Demo Bilgileri
-
-- **Web Arayüzü:** `http://localhost:5100`
-- **API Gateway:** `http://localhost:5000`
-- **Kullanıcı Adı:** `demo`
-- **Şifre:** `demo`
-- **Firma Kodu:** `ERP003`
-
-Demo kısıtları:
-- Yalnızca `ERP_Demo` veritabanı kullanılır.
-- Kullanıcı oluşturma, kullanıcı yetkilendirme ve firma yönetimi devre dışıdır.
 
 ## Modüller ve menüler
 
@@ -219,6 +218,3 @@ Bu senaryolar için örnek ürün, cari, depo, reçete ve iş emri verileri haz�
 Uygulamanın giriş ekranı, paneli ve AI Asistan akışına ait tüm gerçek ekran görüntüleri ayrı galeri sayfasında:
 
 ### [🖼️ Uygulama Görselleri Galerisi →](uygulama-gorselleri.md)
-
-
-
