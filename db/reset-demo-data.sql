@@ -1,4 +1,4 @@
--- Demo veri sifirlama: tanim/master verileri korur, hareket ve belge
+﻿-- Demo veri sifirlama: tanim/master verileri korur, hareket ve belge
 -- verilerini siler. Kullanim: db-reset container'i veya sqlcmd ile
 -- ERP_Demo veritabanina karsi calistirilir.
 --
