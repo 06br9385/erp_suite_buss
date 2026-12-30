@@ -1,6 +1,6 @@
 # ERP Suite — Uygulama Görselleri
 
-> ERP Suite arayüzünden gerçek ekran görüntüleri ve AI Asistan akışı. Kurulum adımları için [README](README.md) sayfasına dönün.
+> ERP Suite arayüzünden gerçek ekran görüntüleri ve AI Asistan akışı. Kurulum adımları için [README](../README.md) sayfasına dönün.
 
 ## Giriş Ekranı
 
@@ -16,7 +16,7 @@ Teklifler, siparişler, faturalar, cari hesaplar, ürünler ve kritik stok; ayr�
 
 ## AI Asistanı
 
-![ERP Suite AI Asistan akışı](docs/ai-assistant.svg)
+![ERP Suite AI Asistan akışı](ai-assistant.svg)
 
 ERP’nin içindeki AI Asistan; doğal dille soru sormanızı, canlı ERP verisini araçlar üzerinden okumasını ve yazma işlemlerini **onay kartı** ile güvenli biçimde uygulamasını sağlar. Aşağıdaki ekran görüntüleri, API anahtarı kurulumundan bir depo oluşturma işleminin onaylanmasına kadar gerçek akışı gösterir.
 

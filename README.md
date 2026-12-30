@@ -48,5 +48,5 @@ docker compose up -d
 
 ## Daha Fazla
 
-- [Ürün Tanıtımı ve Özellikler](tanitim.md) — Kendi kendini iyileştiren ERP, AI Asistan, modüller ve sektörler
-- [Uygulama Görselleri](uygulama-gorselleri.md) — Gerçek ekran görüntüleri
+- [Ürün Tanıtımı ve Özellikler](docs/tanitim.md) — Kendi kendini iyileştiren ERP, AI Asistan, modüller ve sektörler
+- [Uygulama Görselleri](docs/uygulama-gorselleri.md) — Gerçek ekran görüntüleri

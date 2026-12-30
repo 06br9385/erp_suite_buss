@@ -5,12 +5,12 @@
 >
 > ERP Suite öne çıkan yetenekleri: kendi kendini iyileştiren geliştirme akışı, ERP içindeki AI Asistan, modüller ve hedef sektörler.
 
-Kurulum ve demo erişimi için [README](README.md) sayfasına, gerçek ekran görüntüleri için [Uygulama Görselleri Galerisi](uygulama-gorselleri.md) sayfasına göz atın.
+Kurulum ve demo erişimi için [README](../README.md) sayfasına, gerçek ekran görüntüleri için [Uygulama Görselleri Galerisi](uygulama-gorselleri.md) sayfasına göz atın.
 
 ## 🚀 Kendi Kendini İyileştiren ERP
 
 <p align="center">
-  <img src="docs/self-healing-flow.svg" alt="Kendi Kendini İyileştiren ERP akışı: talep, ticket, görev panosu, AI destekli çözüm ve yayın" width="100%" />
+  <img src="self-healing-flow.svg" alt="Kendi Kendini İyileştiren ERP akışı: talep, ticket, görev panosu, AI destekli çözüm ve yayın" width="100%" />
 </p>
 
 > **Hata bildirmek artık işin sonu değil; düzeltmenin başlangıcı.**
@@ -43,7 +43,7 @@ Geleneksel ERP'lerde hata bildirimi bir kayıt olarak kalır; düzeltme süreci 
 ## 🤖 ERP'nin İçindeki AI Asistan: Sor, Gör, Onayla, Uygula
 
 <p align="center">
-  <img src="docs/ai-assistant.svg" alt="ERP Suite AI Asistan akışı: doğal dil sorusu, canlı ERP araçları, onay kartı ve güvenli kayıt" width="100%" />
+  <img src="ai-assistant.svg" alt="ERP Suite AI Asistan akışı: doğal dil sorusu, canlı ERP araçları, onay kartı ve güvenli kayıt" width="100%" />
 </p>
 
 > **ERP verilerinizle konuşan, ama sizin onayınız olmadan tek satır yazmayan bir asistan.**
