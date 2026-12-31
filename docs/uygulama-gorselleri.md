@@ -4,7 +4,8 @@
 
 ## Giriş Ekranı
 
-![ERP Suite demo giriş ekranı](https://github.com/user-attachments/assets/a29ebefc-124f-4c60-b6fd-2365ad3d5938)
+![ERP Suite demo giriş ekranı](<img width="1902" height="872" alt="image" src="https://github.com/user-attachments/assets/169d43b3-c4d9-4e2c-8a10-439f3db04de1" />
+)
 
 Demo ortamına tek tıkla giriş. Kullanıcı adı, şifre ve firma kodu (`ERP003`) ekranda hazır; kurumsal görünüm ve rol bazlı yapı ilk izlenimde net.
 
